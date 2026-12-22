@@ -15,8 +15,8 @@ Use the [development CLI](https://github.com/TizenForge/tizenforge#getting-start
 
 | Add-on | Install with full setup | Remove just the add-on |
 | --- | --- | --- |
-| HDMI Passthrough | `tizenforge setup --with hdmi` | `tizenforge uninstall io.github.tizenforge.addons.hdmi` |
-| USB Ethernet | `tizenforge setup --with usb-ethernet` | `tizenforge uninstall io.github.tizenforge.addons.usb-ethernet` |
+| HDMI Passthrough | `tizenforge setup --with hdmi` | `tizenforge uninstall hdmi` |
+| USB Ethernet | `tizenforge setup --with usb-ethernet` | `tizenforge uninstall usb-ethernet` |
 
 The service starts after installation. To switch it off and restore normal behavior, open **Startup** in the TizenForge app. Removing the add-on leaves the rest of the setup in place. You can also [undo full setup](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#remove-tizenforge).
 
