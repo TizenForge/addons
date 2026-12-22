@@ -19,7 +19,7 @@ The add-ons need [TizenForge System](https://github.com/TizenForge/system), whic
 
 ```sh
 nix build .#hdmi
-tizenforge install result/io.github.tizenforge.addons.hdmi.tpk
+tizenforge install --root --autostart result/io.github.tizenforge.addons.hdmi.tpk
 ```
 
 An add-on also gives the usual state back when you uninstall it. A restart of the TV does the same.
