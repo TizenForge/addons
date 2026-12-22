@@ -2,27 +2,30 @@
 
 # TizenForge Add-ons
 
-> Most of the code and the documentation in this repository were written with AI tools.
+These experimental services change audio or networking on a Samsung TV. Both need root and [TizenForge System](https://github.com/TizenForge/system). Neither has been tested with the intended external hardware.
 
-Add-ons are optional features for Samsung Tizen TVs with TizenForge. Each add-on is its own package, so you install only the features that you use. The two add-ons here are ports of the work of other developers.
-
-| Add-on | What it does | Rights | Based on | State |
-| --- | --- | --- | --- | --- |
-| [HDMI Passthrough](docs/hdmi.md) (`hdmi`) | Sends the sound of an HDMI input to an eARC receiver without a decode on the TV, also DTS | root, loads a kernel module | [vetro-audio-bridge](https://github.com/swiezaczek/vetro-audio-bridge) by swiezaczek | Not tested with a receiver |
-| [USB Ethernet](docs/usb-ethernet.md) (`usb-ethernet`) | Makes a USB Ethernet adapter the wired connection of the TV | root, restarts the network services | [vetro-plugins](https://github.com/andrearicci93/vetro-plugins) by andrearicci93 | Not tested with an adapter |
-
-An add-on is on after its installation. To turn it off, open the TizenForge app on the TV and use its switch on the Startup page. The add-on then gives the TV its usual state back.
+| Add-on | Intended use | What changes |
+| --- | --- | --- |
+| [HDMI Passthrough](docs/hdmi.md) | Send HDMI audio, including DTS, unchanged to an eARC receiver. | Loads a kernel module. Only for the S90C with Tizen 7.0. |
+| [USB Ethernet](docs/usb-ethernet.md) | Use a USB Ethernet adapter for the wired connection. | Restarts the network services. |
 
 ## Install
 
-The add-ons need [TizenForge System](https://github.com/TizenForge/system), which starts them with the TV. `tizenforge setup --with hdmi` and `tizenforge setup --with usb-ethernet` install an add-on. To build one yourself:
+Use the [development CLI](https://github.com/TizenForge/tizenforge#getting-started) on Linux. Run `tizenforge check --root` before proceeding. Each command below runs **full setup**, which also installs Launcher and changes Home. Choose only the add-on you intend to test.
+
+| Add-on | Install with full setup | Remove just the add-on |
+| --- | --- | --- |
+| HDMI Passthrough | `tizenforge setup --with hdmi` | `tizenforge uninstall io.github.tizenforge.addons.hdmi` |
+| USB Ethernet | `tizenforge setup --with usb-ethernet` | `tizenforge uninstall io.github.tizenforge.addons.usb-ethernet` |
+
+The service starts after installation. To switch it off and restore normal behavior, open **Startup** in the TizenForge app. Removing the add-on leaves the rest of the setup in place. You can also [undo full setup](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#remove-tizenforge).
+
+To build and install your own HDMI package on a TV with System, run these commands.
 
 ```sh
 nix build .#hdmi
 tizenforge install --root --autostart result/io.github.tizenforge.addons.hdmi.tpk
 ```
-
-An add-on also gives the usual state back when you uninstall it. A restart of the TV does the same.
 
 ## Make an add-on
 
@@ -31,6 +34,8 @@ An add-on is a normal Tizen package with a service that starts at boot. It can b
 ## Development
 
 [AGENTS.md](AGENTS.md) has the layout and the checks. A site can use `addons.lib.hdmi { prefix = "org.example"; }` in its flake to build an add-on with another prefix.
+
+> Most of the code and the documentation in this repository were written with AI tools.
 
 ## License
 
