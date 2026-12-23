@@ -11,7 +11,7 @@ These experimental services change audio or networking on a Samsung TV. Both nee
 
 ## Install
 
-Use the [TizenForge CLI](https://github.com/TizenForge/tizenforge#getting-started) on Linux. Run `tizenforge check` before proceeding. Each command below runs **full setup**, which also installs Launcher and changes Home. Choose only the add-on you intend to test.
+Use the [TizenForge CLI](https://github.com/TizenForge/tizenforge#getting-started) on Linux. Each command below runs **full setup**, which checks the TV first. It also installs Launcher and changes Home. Choose only the add-on you intend to test.
 
 | Add-on | Install with full setup | Remove just the add-on |
 | --- | --- | --- |
