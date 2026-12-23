@@ -179,8 +179,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-app"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d473f17514d6ffdf5922b2eecdb69391d196989e"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#a3882ea4cba3cd88fa79cf022074613c6fac255a"
 dependencies = [
  "libc",
  "log",
@@ -200,8 +200,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-sys"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d473f17514d6ffdf5922b2eecdb69391d196989e"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#a3882ea4cba3cd88fa79cf022074613c6fac255a"
 dependencies = [
  "libc",
  "libloading",
@@ -209,8 +209,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-system"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d473f17514d6ffdf5922b2eecdb69391d196989e"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#a3882ea4cba3cd88fa79cf022074613c6fac255a"
 dependencies = [
  "libc",
  "log",
